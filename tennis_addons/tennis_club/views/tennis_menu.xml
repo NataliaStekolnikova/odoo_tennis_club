@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Root Menu -->
+    <menuitem id="menu_tennis_root"
+              name="Tennis Clubs"
+              sequence="10"/>
+
+</odoo>

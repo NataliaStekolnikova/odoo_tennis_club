@@ -1,0 +1,34 @@
+# -*- coding: utf-8 -*-
+{
+    "name": "Tennis Club Management",
+    "version": "18.0.1.0.0",
+    "category": "Sports",
+    "summary": "Tennis club network management system",
+    "description": """
+        Tennis Club Management System:
+        - Sports centers and courts management
+        - Training schedule management
+        - Trainers and clients management
+        - Financial analytics
+        - Telegram bot integration
+    """,
+    "author": "Natalia Stekolnikova",
+    "license": "LGPL-3",
+    "depends": [
+        "base",
+        "hr",
+        "contacts",
+    ],
+    "data": [
+        "security/ir.model.access.csv",
+        "data/tennis_training_type_data.xml",
+        "views/tennis_menu.xml",
+        "views/tennis_training_type_views.xml",
+        "views/tennis_center_views.xml",
+        "views/tennis_court_views.xml",
+    ],
+    "demo": [],
+    "installable": True,
+    "application": True,
+    "auto_install": False,
+}

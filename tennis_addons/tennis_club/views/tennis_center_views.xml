@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="view_tennis_center_list" model="ir.ui.view">
+        <field name="name">tennis.center.list</field>
+        <field name="model">tennis.center</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="manager_id"/>
+                <field name="phone"/>
+                <field name="court_count"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id="view_tennis_center_form" model="ir.ui.view">
+        <field name="name">tennis.center.form</field>
+        <field name="model">tennis.center</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <field name="active" widget="boolean_button"
+                               options="{'terminology': 'active'}"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Center name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="manager_id"/>
+                            <field name="court_count"/>
+                        </group>
+                        <group>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="address" placeholder="Address..."/>
+                    </group>
+                    <group>
+                        <field name="notes" placeholder="Notes..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_tennis_center" model="ir.actions.act_window">
+        <field name="name">Centers</field>
+        <field name="res_model">tennis.center</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first tennis center
+            </p>
+        </field>
+    </record>
+    
+    <menuitem id="menu_tennis_center"
+              name="Centers"
+              parent="menu_tennis_root"
+              action="action_tennis_center"
+              sequence="10"/>
+
+</odoo>
