@@ -22,10 +22,11 @@
     "data": [
         "security/ir.model.access.csv",
         "data/tennis_training_type_data.xml",
-        "views/tennis_menu.xml",
         "views/tennis_training_type_views.xml",
         "views/tennis_center_views.xml",
         "views/tennis_court_views.xml",
+        "views/tennis_center_working_hours_views.xml",
+        "views/tennis_menu.xml",
     ],
     "demo": [],
     "installable": True,

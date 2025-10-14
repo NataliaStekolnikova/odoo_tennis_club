@@ -11,7 +11,6 @@
                 <field name="manager_id"/>
                 <field name="phone"/>
                 <field name="court_count"/>
-                <field name="active"/>
             </list>
         </field>
     </record>
@@ -45,6 +44,29 @@
                     <group>
                         <field name="address" placeholder="Address..."/>
                     </group>
+                    <notebook>
+                        <page string="Working Hours">
+                            <field name="working_hours_ids">
+                                <list editable="bottom">
+                                    <field name="day_of_week"/>
+                                    <field name="is_closed"/>
+                                    <field name="time_from" widget="float_time" attrs="{'invisible': [('is_closed', '=', True)]}"/>
+                                    <field name="time_to" widget="float_time" attrs="{'invisible': [('is_closed', '=', True)]}"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Courts">
+                            <field name="court_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="surface_type"/>
+                                    <field name="court_type"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                     <group>
                         <field name="notes" placeholder="Notes..."/>
                     </group>
@@ -63,11 +85,4 @@
             </p>
         </field>
     </record>
-    
-    <menuitem id="menu_tennis_center"
-              name="Centers"
-              parent="menu_tennis_root"
-              action="action_tennis_center"
-              sequence="10"/>
-
 </odoo>

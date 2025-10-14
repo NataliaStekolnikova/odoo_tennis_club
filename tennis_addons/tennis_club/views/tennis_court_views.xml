@@ -96,12 +96,4 @@
             </p>
         </field>
     </record>
-    
-    <!-- Menu Item -->
-    <menuitem id="menu_tennis_court"
-              name="Courts"
-              parent="menu_tennis_root"
-              action="action_tennis_court"
-              sequence="20"/>
-
 </odoo>

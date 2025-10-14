@@ -5,5 +5,31 @@
     <menuitem id="menu_tennis_root"
               name="Tennis Clubs"
               sequence="10"/>
+    
+    <!-- Centers Menu -->
+    <menuitem id="menu_tennis_center"
+              name="Centers"
+              parent="menu_tennis_root"
+              sequence="10"/>
+    
+    <!-- Working Hours Menu -->
+    <menuitem id="menu_tennis_center_working_hours"
+              name="Working Hours"
+              parent="menu_tennis_root"
+              action="action_tennis_center_working_hours"
+              sequence="15"
+              groups="base.group_user"/>
+    
+    <!-- Courts Menu -->
+    <menuitem id="menu_tennis_court"
+              name="Courts"
+              parent="menu_tennis_root"
+              sequence="20"/>
+    
+    <!-- Training Types Menu -->
+    <menuitem id="menu_tennis_training_type"
+              name="Training Types"
+              parent="menu_tennis_root"
+              sequence="30"/>
 
 </odoo>

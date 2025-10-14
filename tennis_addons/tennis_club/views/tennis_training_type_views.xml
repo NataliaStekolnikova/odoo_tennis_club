@@ -66,12 +66,4 @@
             </p>
         </field>
     </record>
-    
-    <!-- Menu Item -->
-    <menuitem id="menu_tennis_training_type"
-              name="Training Types"
-              parent="menu_tennis_root"
-              action="action_tennis_training_type"
-              sequence="100"/>
-
 </odoo>

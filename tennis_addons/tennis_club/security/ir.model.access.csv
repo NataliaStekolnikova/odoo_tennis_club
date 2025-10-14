@@ -2,3 +2,4 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_tennis_training_type,access_tennis_training_type,model_tennis_training_type,base.group_user,1,1,1,1
 access_tennis_center,access_tennis_center,model_tennis_center,base.group_user,1,1,1,1
 access_tennis_court,access_tennis_court,model_tennis_court,base.group_user,1,1,1,1
+access_tennis_center_working_hours,access_tennis_center_working_hours,model_tennis_center_working_hours,base.group_user,1,1,1,1
