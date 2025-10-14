@@ -22,6 +22,16 @@
                         <field name="trainer_notes" placeholder="Additional trainer information..."/>
                     </group>
                 </page>
+                <page string="Availability" invisible="not is_trainer">
+                    <field name="availability_ids">
+                        <list editable="bottom">
+                            <field name="date"/>
+                            <field name="time_from"/>
+                            <field name="time_to"/>
+                            <field name="is_available"/>
+                        </list>
+                    </field>
+                </page>
             </xpath>
             <xpath expr="//field[@name='work_email']" position="after">
                 <field name="is_trainer"/>

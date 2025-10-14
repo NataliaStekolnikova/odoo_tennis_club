@@ -5,3 +5,4 @@ from . import tennis_center
 from . import tennis_court
 from . import tennis_center_working_hours
 from . import hr_employee
+from . import tennis_trainer_availability

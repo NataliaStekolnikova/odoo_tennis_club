@@ -39,3 +39,10 @@ class HrEmployee(models.Model):
         string="Trainer Notes",
         help="Additional information about the trainer"
     )
+    
+    availability_ids = fields.One2many(
+        comodel_name="tennis.trainer.availability",
+        inverse_name="trainer_id",
+        string="Availability",
+        help="Trainer availability schedule"
+    )
