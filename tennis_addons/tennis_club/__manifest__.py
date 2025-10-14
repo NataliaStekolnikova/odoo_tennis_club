@@ -26,6 +26,7 @@
         "views/tennis_center_views.xml",
         "views/tennis_court_views.xml",
         "views/tennis_center_working_hours_views.xml",
+        "views/hr_employee_views.xml",
         "views/tennis_menu.xml",
     ],
     "demo": [],
