@@ -28,6 +28,7 @@
         "views/tennis_center_working_hours_views.xml",
         "views/hr_employee_views.xml",
         "views/tennis_trainer_availability_views.xml", 
+        "views/res_partner_views.xml",
         "views/tennis_menu.xml",
     ],
     "demo": [],
