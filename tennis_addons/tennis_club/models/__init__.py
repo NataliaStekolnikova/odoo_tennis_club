@@ -7,3 +7,4 @@ from . import tennis_center_working_hours
 from . import hr_employee
 from . import tennis_trainer_availability
 from . import res_partner
+from . import tennis_training_session

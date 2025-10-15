@@ -4,3 +4,4 @@ access_tennis_center,access_tennis_center,model_tennis_center,base.group_user,1,
 access_tennis_court,access_tennis_court,model_tennis_court,base.group_user,1,1,1,1
 access_tennis_center_working_hours,access_tennis_center_working_hours,model_tennis_center_working_hours,base.group_user,1,1,1,1
 access_tennis_trainer_availability,access_tennis_trainer_availability,model_tennis_trainer_availability,base.group_user,1,1,1,1
+access_tennis_training_session,access_tennis_training_session,model_tennis_training_session,base.group_user,1,1,1,1
