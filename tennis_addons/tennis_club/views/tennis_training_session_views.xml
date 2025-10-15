@@ -16,6 +16,8 @@
                 <field name="trainer_id"/>
                 <field name="training_type_id"/>
                 <field name="price" widget="monetary"/>
+                <field name="trainer_cost" widget="monetary"/>
+                <field name="revenue" widget="monetary"/>
                 <field name="status" decoration-success="status == 'completed'" decoration-info="status == 'confirmed'" decoration-muted="status == 'cancelled'"/>
                 <field name="payment_status"/>
             </list>
@@ -29,7 +31,28 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <field name="status" widget="statusbar" options="{'clickable': '1'}"/>
+                    <!-- Action Buttons -->
+                    <button name="action_confirm" string="Confirm" type="object" 
+                            class="oe_highlight" 
+                            invisible="status != 'draft' or needs_approval"/>
+                    
+                    <button name="action_approve" string="Approve &amp; Confirm" type="object" 
+                            class="oe_highlight" 
+                            invisible="status != 'pending_approval' or not needs_approval"/>
+                    
+                    <button name="action_complete" string="Complete" type="object" 
+                            class="oe_highlight" 
+                            invisible="status != 'confirmed'"/>
+                    
+                    <button name="action_cancel" string="Cancel" type="object" 
+                            invisible="status in ['completed', 'cancelled']"/>
+                    
+                    <button name="action_reset_to_draft" string="Reset to Draft" type="object" 
+                            invisible="status not in ['confirmed', 'cancelled'] or balance_deducted"/>
+                    
+                    <field name="status" widget="statusbar" statusbar_visible="draft,pending_approval,confirmed,completed"/>
+                    <field name="needs_approval" invisible="1"/>
+                    <field name="balance_deducted" invisible="1"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
@@ -37,6 +60,12 @@
                             <field name="name" readonly="1"/>
                         </h1>
                     </div>
+                    
+                    <!-- Approval info banner -->
+                    <div class="alert alert-warning" role="alert" invisible="not needs_approval">
+                        <i class="fa fa-exclamation-triangle"/> This session requires manager approval
+                    </div>
+                    
                     <group>
                         <group>
                             <field name="center_id"/>
@@ -56,15 +85,25 @@
                     </group>
                     <group>
                         <group>
-                            <field name="price"/>
+                            <field name="price" readonly="1" widget="monetary"/>
+                            <field name="trainer_cost" readonly="1" widget="monetary"/>
+                            <field name="revenue" readonly="1" widget="monetary"/>
                             <field name="currency_id" invisible="1"/>
                             <field name="payment_status"/>
+                        </group>
+                        <group invisible="status != 'completed'">
+                            <field name="approved_by" readonly="1"/>
+                            <field name="approval_date" readonly="1"/>
                         </group>
                     </group>
                     <group>
                         <field name="notes" placeholder="Additional notes..."/>
                     </group>
                 </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
@@ -98,6 +137,7 @@
                 <field name="trainer_id"/>
                 <field name="court_id"/>
                 <field name="price"/>
+                <field name="revenue"/>
                 <field name="status"/>
                 <templates>
                     <t t-name="kanban-box">
@@ -108,6 +148,7 @@
                                 <div>Trainer: <field name="trainer_id"/></div>
                                 <div>Court: <field name="court_id"/></div>
                                 <div>Price: <field name="price" widget="monetary"/></div>
+                                <div>Revenue: <field name="revenue" widget="monetary"/></div>
                             </div>
                         </div>
                     </t>
@@ -127,6 +168,7 @@
                 <field name="center_id"/>
                 <field name="court_id"/>
                 <filter string="Draft" name="filter_draft" domain="[('status', '=', 'draft')]"/>
+                <filter string="Pending Approval" name="filter_pending" domain="[('status', '=', 'pending_approval')]"/>
                 <filter string="Confirmed" name="filter_confirmed" domain="[('status', '=', 'confirmed')]"/>
                 <filter string="Completed" name="filter_completed" domain="[('status', '=', 'completed')]"/>
                 <separator/>

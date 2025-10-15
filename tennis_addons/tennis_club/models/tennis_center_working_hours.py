@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -37,49 +36,41 @@ class TennisCenterWorkingHours(models.Model):
     time_from = fields.Float(
         string="From",
         required=True,
-        help="Opening time (e.g., 9.0 for 9:00, 13.5 for 13:30)"
+        help="Opening time in 24h format (e.g., 9.0 for 09:00, 9.5 for 09:30)"
     )
     
     time_to = fields.Float(
         string="To",
         required=True,
-        help="Closing time (e.g., 21.0 for 21:00, 18.5 for 18:30)"
+        help="Closing time in 24h format (e.g., 21.0 for 21:00, 18.5 for 18:30)"
     )
     
     is_closed = fields.Boolean(
         string="Closed",
         default=False,
-        help="Center is closed on this day"
+        help="Check if center is closed on this day"
     )
     
     _sql_constraints = [
         (
+            "check_hours_order",
+            "CHECK(time_to > time_from)",
+            "Closing time must be after opening time!"
+        ),
+        (
             "unique_center_day",
             "UNIQUE(center_id, day_of_week)",
-            "Working hours for this day already exist!"
+            "Working hours already defined for this day!"
         ),
     ]
     
     @api.constrains("time_from", "time_to")
-    def _check_times(self):
-        """Validate opening and closing times."""
+    def _check_hours_range(self):
+        """Validate hours are within 0-24 range."""
         for record in self:
-            if not record.is_closed:
-                if record.time_from < 0 or record.time_from >= 24:
-                    raise ValidationError("Opening time must be between 0:00 and 23:59!")
-                if record.time_to < 0 or record.time_to >= 24:
-                    raise ValidationError("Closing time must be between 0:00 and 23:59!")
-                if record.time_from >= record.time_to:
-                    raise ValidationError("Closing time must be after opening time!")
-    
-    def name_get(self):
-        """Custom display name."""
-        result = []
-        days = dict(self._fields["day_of_week"].selection)
-        for record in self:
-            if record.is_closed:
-                name = f"{record.center_id.name} - {days[record.day_of_week]}: Closed"
-            else:
-                name = f"{record.center_id.name} - {days[record.day_of_week]}: {record.time_from:05.2f}-{record.time_to:05.2f}"
-            result.append((record.id, name))
-        return result
+            if not (0 <= record.time_from < 24):
+                raise ValidationError("Opening time must be between 0 and 24!")
+            if not (0 < record.time_to <= 24):
+                raise ValidationError("Closing time must be between 0 and 24!")
+            if record.time_from >= record.time_to:
+                raise ValidationError("Closing time must be after opening time!")

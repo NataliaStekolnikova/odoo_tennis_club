@@ -11,26 +11,23 @@
                 <page string="Trainer Info" invisible="not is_trainer">
                     <group>
                         <group>
-                            <field name="training_type_ids" widget="many2many_tags"/>
-                            <field name="hourly_rate"/>
+                            <field name="center_id"/>
+                            <field name="training_session_count"/>
                         </group>
                         <group>
                             <field name="currency_id" invisible="1"/>
+                            <field name="total_revenue" widget="monetary"/>
                         </group>
                     </group>
-                    <group>
-                        <field name="trainer_notes" placeholder="Additional trainer information..."/>
+                    <group string="Hourly Rates by Training Type">
+                        <field name="trainer_rate_ids" nolabel="1">
+                            <list editable="bottom">
+                                <field name="training_type_id"/>
+                                <field name="hourly_rate" widget="monetary"/>
+                                <field name="currency_id" invisible="1"/>
+                            </list>
+                        </field>
                     </group>
-                </page>
-                <page string="Availability" invisible="not is_trainer">
-                    <field name="availability_ids">
-                        <list editable="bottom">
-                            <field name="date"/>
-                            <field name="time_from"/>
-                            <field name="time_to"/>
-                            <field name="is_available"/>
-                        </list>
-                    </field>
                 </page>
             </xpath>
             <xpath expr="//field[@name='work_email']" position="after">
@@ -46,10 +43,10 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
+                <field name="center_id"/>
                 <field name="work_email"/>
                 <field name="mobile_phone"/>
-                <field name="training_type_ids" widget="many2many_tags"/>
-                <field name="hourly_rate"/>
+                <field name="is_trainer" invisible="1"/>
             </list>
         </field>
     </record>
@@ -74,5 +71,4 @@
               parent="menu_tennis_root"
               action="action_trainer"
               sequence="30"/>
-
 </odoo>

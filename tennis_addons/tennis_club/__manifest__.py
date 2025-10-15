@@ -20,6 +20,7 @@
         "contacts",
     ],
     "data": [
+        "security/tennis_club_security.xml",
         "security/ir.model.access.csv",
         "data/tennis_training_type_data.xml",
         "data/tennis_training_session_sequence.xml",
@@ -30,6 +31,8 @@
         "views/hr_employee_views.xml",
         "views/tennis_trainer_availability_views.xml",
         "views/res_partner_views.xml",
+        "views/tennis_trainer_rate_views.xml",
+        "views/tennis_center_price_views.xml",
         "views/tennis_training_session_views.xml",
         "views/tennis_menu.xml",
     ],
