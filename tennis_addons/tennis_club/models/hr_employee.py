@@ -91,3 +91,21 @@ class HrEmployee(models.Model):
                 # Check if there are other records with different centers
                 # (this constraint is automatically enforced by the single Many2one field)
                 pass
+
+
+class HrEmployeePublic(models.Model):
+    """Extend Employee Public for Tennis Trainers."""
+    
+    _inherit = "hr.employee.public"
+    
+    is_trainer = fields.Boolean(
+        string="Is Trainer",
+        default=False,
+        help="Check if this employee is a tennis trainer",
+    )
+    
+    center_id = fields.Many2one(
+        comodel_name="tennis.center",
+        string="Tennis Center",
+        help="Tennis center where the trainer works",
+    )
