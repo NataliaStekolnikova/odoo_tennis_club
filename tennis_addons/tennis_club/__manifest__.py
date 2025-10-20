@@ -18,13 +18,17 @@
         "base",
         "hr",
         "contacts",
+        "mail",  # ✅ ДОБАВЛЕНО для mail.thread
     ],
     "data": [
+#        # "data/ir_rule_data.xml",  # DISABLED - hr rule missing
         "security/tennis_club_security.xml",
         "security/ir.model.access.csv",
         "data/tennis_training_type_data.xml",
         "data/tennis_training_session_sequence.xml",
+        "data/court_schedule_status_data.xml",  # ✅ ДОБАВЛЕНО
         "views/tennis_training_type_views.xml",
+        "views/court_schedule_views.xml",
         "views/tennis_center_views.xml",
         "views/tennis_court_views.xml",
         "views/tennis_center_working_hours_views.xml",
@@ -34,6 +38,7 @@
         "views/tennis_trainer_rate_views.xml",
         "views/tennis_center_price_views.xml",
         "views/tennis_training_session_views.xml",
+        "views/tennis_trainer_revenue_report_views.xml",
         "views/tennis_menu.xml",
     ],
     "demo": [],

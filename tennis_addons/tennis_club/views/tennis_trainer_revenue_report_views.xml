@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Report Wizard Form View -->
+    <record id="view_tennis_trainer_revenue_report_form" model="ir.ui.view">
+        <field name="name">tennis.trainer.revenue.report.form</field>
+        <field name="model">tennis.trainer.revenue.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="trainer_id"/>
+                    </group>
+                </group>
+                
+                <group string="Revenue Report" invisible="not line_ids">
+                    <field name="line_ids" nolabel="1">
+                        <tree decoration-success="total_revenue > 100" decoration-info="total_revenue > 50">
+                            <field name="trainer_id"/>
+                            <field name="session_count"/>
+                            <field name="total_trainer_cost" widget="monetary"/>
+                            <field name="total_revenue" widget="monetary"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                </group>
+                
+                <footer>
+                    <button string="Generate Report" name="action_generate_report" type="object" class="oe_highlight"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action -->
+    <record id="action_tennis_trainer_revenue_report" model="ir.actions.act_window">
+        <field name="name">Trainer Revenue Report</field>
+        <field name="res_model">tennis.trainer.revenue.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_tennis_training_session"/>
+    </record>
+    
+    <!-- Menu Item under Trainers -->
+    <menuitem id="menu_tennis_trainer_revenue_report"
+              name="Revenue Report"
+              parent="menu_tennis_trainers"
+              action="action_tennis_trainer_revenue_report"
+              sequence="20"/>
+
+</odoo>

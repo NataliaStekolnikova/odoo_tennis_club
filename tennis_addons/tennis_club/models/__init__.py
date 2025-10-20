@@ -10,3 +10,9 @@ from . import res_partner
 from . import tennis_trainer_rate
 from . import tennis_center_price
 from . import tennis_training_session
+
+from . import tennis_trainer_revenue_report
+from . import court_schedule
+from . import court_schedule_status
+from . import court_schedule_status
+from . import court_schedule_status

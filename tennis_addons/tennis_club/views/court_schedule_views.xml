@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="view_court_schedule_list" model="ir.ui.view">
+        <field name="name">court.schedule.list</field>
+        <field name="model">court.schedule</field>
+        <field name="arch" type="xml">
+            <list string="Court Schedule">
+                <field name="court_id"/>
+                <field name="date"/>
+                <field name="time_from"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id="view_court_schedule_form" model="ir.ui.view">
+        <field name="name">court.schedule.form</field>
+        <field name="model">court.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Court Schedule">
+                <sheet>
+                    <group>
+                        <field name="court_id"/>
+                        <field name="date"/>
+                        <field name="time_from"/>
+                        <field name="time_to"/>
+                        <field name="status"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_court_schedule" model="ir.actions.act_window">
+        <field name="name">Court Schedule</field>
+        <field name="res_model">court.schedule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    
+    <menuitem id="menu_court_schedule"
+              name="Court Schedule"
+              parent="menu_tennis_root"
+              action="action_court_schedule"
+              sequence="35"/>
+    
+</odoo>

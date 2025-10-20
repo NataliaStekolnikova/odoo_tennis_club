@@ -42,3 +42,12 @@ access_hr_employee_director,hr.employee.director,hr.model_hr_employee,group_tenn
 access_hr_employee_public_trainer,hr.employee.public.trainer,hr.model_hr_employee_public,group_tennis_trainer,1,0,0,0
 access_hr_employee_public_manager,hr.employee.public.manager,hr.model_hr_employee_public,group_tennis_manager,1,1,0,0
 access_hr_employee_public_director,hr.employee.public.director,hr.model_hr_employee_public,group_tennis_director,1,1,1,1
+access_mail_activity_type_all,mail.activity.type.all,mail.model_mail_activity_type,base.group_user,1,0,0,0
+access_mail_activity_all,mail.activity.all,mail.model_mail_activity,base.group_user,1,1,1,0
+access_mail_followers_all,mail.followers.all,mail.model_mail_followers,base.group_user,1,1,1,0
+access_mail_message_all,mail.message.all,mail.model_mail_message,base.group_user,1,1,1,0
+access_court_schedule_director,court.schedule.director,model_court_schedule,group_tennis_director,1,1,1,1
+access_court_schedule_manager,court.schedule.manager,model_court_schedule,group_tennis_manager,1,1,1,1
+access_court_schedule_trainer,court.schedule.trainer,model_court_schedule,group_tennis_trainer,1,0,0,0
+access_court_schedule_status_user,access_court_schedule_status_user,model_court_schedule_status,base.group_user,1,0,0,0
+access_court_schedule_status_manager,access_court_schedule_status_manager,model_court_schedule_status,tennis_club_security.group_tennis_manager,1,1,1,1
